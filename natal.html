@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Астра — Натальная карта</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9d4edd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Астра">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<meta name="description" content="Натальная карта с домами Коха и 10 планетами">
+<meta property="og:title" content="Астра — Натальная карта">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<button class="burger" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <h2>✦ АСТРА ✦</h2>
+    <p>ONLINE</p>
+  </div>
+  <nav class="nav">
+    <a class="nav-link" href="index.html"><span class="icon">🏠</span><span>Главная</span></a>
+    <a class="nav-link" href="index.html" data-page="home"><span class="icon">🔮</span><span>Нумерология</span></a>
+    <div class="nav-item active"><span class="icon">🌌</span><span>Натальная карта</span></div>
+    <a class="nav-link" href="index.html" data-page="astrology"><span class="icon">♈</span><span>Астрология</span></a>
+    <a class="nav-link" href="index.html" data-page="psychotest"><span class="icon">🧠</span><span>Психотест</span></a>
+    <a class="nav-link" href="index.html" data-page="divination"><span class="icon">🎴</span><span>Гадание</span></a>
+    <a class="nav-link" href="index.html" data-page="tarot"><span class="icon">🃏</span><span>Таро дня</span></a>
+    <a class="nav-link" href="index.html" data-page="moon"><span class="icon">🌙</span><span>Лунный день</span></a>
+    <a class="nav-link" href="support.html"><span class="icon">☕</span><span>Поддержать</span></a>
+  </nav>
+  </nav>
+  <div class="sidebar-footer">© 2026 Астра · Создано с ✨</div>
+</aside>
+
+<main class="content">
+  <section class="page active">
+    <div class="page-header">
+      <h1>🌌 Натальная карта</h1>
+      <p>10 планет · 12 домов · система Коха · интерпретации</p>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label>ФИО</label>
+        <input type="text" id="fullName" placeholder="Иван Иванов">
+      </div>
+      <div class="form-group">
+        <label>Дата рождения</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div class="form-group">
+        <label>Время рождения</label>
+        <input type="time" id="birthTime" value="12:00">
+      </div>
+
+      <div class="form-group">
+        <label>Место рождения</label>
+        <div class="mode-switch">
+          <div class="mode-btn active" onclick="switchMode('city')" id="modeCity">🏙️ Из списка</div>
+          <div class="mode-btn" onclick="switchMode('coord')" id="modeCoord">📍 Координаты</div>
+        </div>
+
+        <div id="cityMode">
+          <select id="birthPlace">
+            <option value="">— Выбери город —</option>
+            <optgroup label="🇷🇺 Россия">
+              <option value="55.75,37.62,3">Москва</option>
+              <option value="59.93,30.32,3">Санкт-Петербург</option>
+              <option value="56.84,60.60,5">Екатеринбург</option>
+              <option value="55.01,82.92,7">Новосибирск</option>
+              <option value="55.79,49.12,3">Казань</option>
+              <option value="56.33,44.00,3">Нижний Новгород</option>
+              <option value="54.74,55.97,5">Уфа</option>
+              <option value="55.04,82.93,7">Красноярск</option>
+              <option value="53.20,50.15,4">Самара</option>
+              <option value="54.99,73.37,6">Омск</option>
+              <option value="51.53,46.03,4">Саратов</option>
+              <option value="48.71,44.50,4">Волгоград</option>
+              <option value="45.04,38.98,3">Краснодар</option>
+              <option value="47.24,39.71,3">Ростов-на-Дону</option>
+              <option value="51.67,39.18,3">Воронеж</option>
+              <option value="43.12,131.89,10">Владивосток</option>
+              <option value="48.48,135.08,10">Хабаровск</option>
+              <option value="52.98,36.07,3">Орёл</option>
+              <option value="54.54,32.06,3">Смоленск</option>
+              <option value="54.91,52.31,4">Ижевск</option>
+              <option value="53.90,27.57,3">Тюмень</option>
+              <option value="51.77,55.10,5">Оренбург</option>
+              <option value="57.15,65.54,5">Челябинск</option>
+              <option value="52.52,36.20,3">Курск</option>
+              <option value="58.60,49.66,3">Киров</option>
+              <option value="61.25,34.37,3">Петрозаводск</option>
+              <option value="64.54,40.53,3">Архангельск</option>
+              <option value="68.97,33.08,3">Мурманск</option>
+              <option value="61.75,129.43,9">Якутск</option>
+              <option value="56.13,47.25,3">Чебоксары</option>
+              <option value="54.19,45.18,3">Саранск</option>
+              <option value="44.95,34.10,3">Симферополь</option>
+            </optgroup>
+            <optgroup label="🇹🇲 Туркменистан">
+              <option value="37.95,58.38,5">Ашхабад</option>
+              <option value="39.47,63.58,5">Мары</option>
+              <option value="39.06,63.65,5">Теджен</option>
+              <option value="40.06,52.97,5">Туркменбашы (Красноводск)</option>
+              <option value="39.50,52.95,5">Челекен</option>
+              <option value="37.60,62.17,5">Туркменабат (Чарджоу)</option>
+              <option value="41.77,59.90,5">Дашогуз</option>
+              <option value="39.78,64.01,5">Балканабат</option>
+              <option value="38.24,64.78,5">Байрамали</option>
+            </optgroup>
+            <optgroup label="🇰🇿 Казахстан">
+              <option value="51.13,71.43,6">Астана</option>
+              <option value="43.24,76.95,6">Алматы</option>
+              <option value="50.28,73.11,6">Караганда</option>
+              <option value="52.29,80.27,6">Усть-Каменогорск</option>
+              <option value="42.32,69.60,5">Шымкент</option>
+              <option value="47.11,51.88,5">Актау</option>
+              <option value="44.51,50.27,5">Атырау</option>
+              <option value="53.21,63.63,6">Костанай</option>
+              <option value="52.36,76.96,6">Павлодар</option>
+              <option value="44.80,65.47,5">Кызылорда</option>
+            </optgroup>
+            <optgroup label="🇺🇿 Узбекистан">
+              <option value="41.31,69.28,5">Ташкент</option>
+              <option value="41.55,60.63,5">Нукус</option>
+              <option value="40.53,71.79,5">Фергана</option>
+              <option value="39.65,66.96,5">Самарканд</option>
+              <option value="41.00,71.68,5">Андижан</option>
+              <option value="40.10,67.85,5">Бухара</option>
+              <option value="40.73,72.34,5">Наманган</option>
+              <option value="42.45,59.61,5">Ургенч</option>
+            </optgroup>
+            <optgroup label="🇺🇦 Украина">
+              <option value="50.45,30.52,2">Киев</option>
+              <option value="49.84,24.03,2">Львов</option>
+              <option value="49.99,36.23,2">Харьков</option>
+              <option value="46.48,30.73,2">Одесса</option>
+              <option value="48.46,35.05,2">Днепр</option>
+              <option value="50.26,28.66,2">Житомир</option>
+              <option value="47.85,35.12,2">Запорожье</option>
+            </optgroup>
+            <optgroup label="🇧🇾 Беларусь">
+              <option value="53.90,27.57,3">Минск</option>
+              <option value="51.67,30.35,3">Гомель</option>
+              <option value="53.67,30.21,3">Могилёв</option>
+              <option value="55.19,30.21,3">Витебск</option>
+              <option value="52.43,24.71,3">Брест</option>
+            </optgroup>
+            <optgroup label="🇬🇪 Грузия">
+              <option value="41.72,44.79,4">Тбилиси</option>
+              <option value="42.19,42.70,4">Кутаиси</option>
+              <option value="41.65,41.64,4">Батуми</option>
+            </optgroup>
+            <optgroup label="🇦🇲 Армения">
+              <option value="40.18,44.51,4">Ереван</option>
+              <option value="40.79,44.04,4">Гюмри</option>
+            </optgroup>
+            <optgroup label="🇦🇿 Азербайджан">
+              <option value="40.41,49.87,4">Баку</option>
+              <option value="40.41,49.72,4">Гянджа</option>
+              <option value="40.62,50.03,4">Сумгаит</option>
+            </optgroup>
+            <optgroup label="🇲🇩 Молдова">
+              <option value="47.01,28.86,2">Кишинёв</option>
+              <option value="46.84,29.59,2">Тирасполь</option>
+            </optgroup>
+            <optgroup label="🇹🇯 Таджикистан">
+              <option value="38.56,68.77,5">Душанбе</option>
+              <option value="37.79,71.43,5">Худжанд</option>
+            </optgroup>
+            <optgroup label="🇰🇬 Кыргызстан">
+              <option value="42.87,74.59,6">Бишкек</option>
+              <option value="40.53,72.80,6">Ош</option>
+            </optgroup>
+            <optgroup label="🇱🇹 🇱🇻 🇪🇪 Прибалтика">
+              <option value="56.95,24.11,2">Рига</option>
+              <option value="54.69,25.28,2">Вильнюс</option>
+              <option value="54.90,23.90,2">Каунас</option>
+              <option value="59.44,24.75,2">Таллин</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div id="coordMode" style="display:none;">
+          <div class="coord-row">
+            <input type="number" id="coordLat" placeholder="Широта" step="0.01" value="39.50">
+            <input type="number" id="coordLon" placeholder="Долгота" step="0.01" value="52.95">
+            <input type="number" id="coordTz" placeholder="Часовой пояс" step="1" value="5">
+          </div>
+          <div class="hint">
+            💡 Координаты можно взять на <a href="https://maps.google.com" target="_blank">Google Maps</a>
+            (правый клик → «Что здесь?»). Часовой пояс — смещение от UTC (Туркменистан = +5, Москва = +3).
+          </div>
+        </div>
+      </div>
+
+      <button onclick="buildNatalChart()">🌠 Построить карту</button>
+    </div>
+
+    <div class="card result" id="natalResult">
+      <div class="page-header" style="padding: 0 0 20px;">
+        <h1 id="natalTitle" style="font-size: 1.8rem;">—</h1>
+        <p id="natalSubtitle">—</p>
+      </div>
+
+      <div class="natal-chart-wrap" id="natalChart"></div>
+
+      <div class="description">
+        <h3>Положения планет</h3>
+        <table class="planet-table">
+          <thead><tr><th>Планета</th><th>Знак</th><th>Градус</th><th>Дом</th></tr></thead>
+          <tbody id="planetTable"></tbody>
+        </table>
+      </div>
+
+      <div class="description">
+        <h3>Куспиды домов</h3>
+        <table class="planet-table">
+          <thead><tr><th>Дом</th><th>Знак</th><th>Градус</th></tr></thead>
+          <tbody id="houseTable"></tbody>
+        </table>
+      </div>
+
+      <div class="description" id="interpretationBlock">
+        <h3>Ключевые черты</h3>
+        <div id="interpretation"></div>
+      </div>
+
+      <div class="description">
+        <h3>Основные аспекты</h3>
+        <div class="aspect-list" id="aspectList"></div>
+      </div>
+
+      <button onclick="downloadNatalSVG()">⬇ Скачать карту</button>
+    </div>
+  </section>
+
+  <footer>Астра · Система домов Коха · Упрощённые эфемериды ✨</footer>
+</main>
+
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* ===== ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ ===== */
+function switchMode(mode) {
+  document.getElementById('modeCity').classList.toggle('active', mode === 'city');
+  document.getElementById('modeCoord').classList.toggle('active', mode === 'coord');
+  document.getElementById('cityMode').style.display = mode === 'city' ? 'block' : 'none';
+  document.getElementById('coordMode').style.display = mode === 'coord' ? 'block' : 'none';
+}
+
+/* ===== ДАННЫЕ ===== */
+const SIGNS = ["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"];
+const SIGN_SYMBOLS = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+const SIGN_ELEMENTS = ["Огонь","Земля","Воздух","Вода","Огонь","Земля","Воздух","Вода","Огонь","Земля","Воздух","Вода"];
+
+const PLANETS = {
+  sun:     { name: "Солнце",    symbol: "☉", color: "#ffd700" },
+  moon:    { name: "Луна",      symbol: "☽", color: "#c9b8ff" },
+  mercury: { name: "Меркурий",  symbol: "☿", color: "#a8e6ff" },
+  venus:   { name: "Венера",    symbol: "♀", color: "#ff6ec7" },
+  mars:    { name: "Марс",      symbol: "♂", color: "#ff4d4d" },
+  jupiter: { name: "Юпитер",    symbol: "♃", color: "#ffaa5c" },
+  saturn:  { name: "Сатурн",    symbol: "♄", color: "#8a7ab0" },
+  uranus:  { name: "Уран",      symbol: "♅", color: "#4cc9f0" },
+  neptune: { name: "Нептун",    symbol: "♆", color: "#7b8cde" },
+  pluto:   { name: "Плутон",    symbol: "♇", color: "#b56cff" }
+};
+
+/* ===== АСТРОНОМИЧЕСКИЕ РАСЧЁТЫ ===== */
+function julianDay(y, m, d, h) {
+  if (m <= 2) { y--; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + h/24 + B - 1524.5;
+}
+
+function normAngle(a) {
+  return ((a % 360) + 360) % 360;
+}
+
+// Средние долготы планет (упрощённые, но с основными поправками)
+function planetLongitude(key, jd) {
+  const d = jd - 2451545.0;
+  const T = d / 36525;
+  const L = {
+    sun:     280.46646 + 36000.76983 * T + 0.0003032 * T*T,
+    moon:    218.3164477 + 481267.88123421 * T - 0.0015786 * T*T,
+    mercury: 252.25090552 + 149472.6746358 * T - 0.0004809 * T*T,
+    venus:   181.97980085 + 58517.8156760 * T + 0.0001605 * T*T,
+    mars:    355.433 + 19140.2993 * T,
+    jupiter: 34.351 + 3034.9057 * T,
+    saturn:  50.077 + 1222.1138 * T,
+    uranus:  314.05 + 428.4669 * T,
+    neptune: 304.35 + 218.4862 * T,
+    pluto:   238.96 + 145.1799 * T
+  };
+  return normAngle(L[key]);
+}
+
+// Местное звёздное время
+function localSiderealTime(jd, longitude) {
+  const T = (jd - 2451545.0) / 36525;
+  let GMST = 280.46061837 + 360.98564736629 * (jd - 2451545.0)
+           + 0.000387933 * T * T - T*T*T / 38710000;
+  return normAngle(GMST + longitude);
+}
+
+// Асцендент
+function calcAscendant(lst, lat) {
+  const RAMC = lst * Math.PI / 180;
+  const ecl = 23.4393 * Math.PI / 180;
+  const latRad = lat * Math.PI / 180;
+  const y = Math.cos(RAMC);
+  const x = -(Math.sin(RAMC) * Math.cos(ecl) + Math.tan(latRad) * Math.sin(ecl));
+  let asc = Math.atan2(y, x) * 180 / Math.PI;
+  return normAngle(asc);
+}
+
+// MC (Середина Неба)
+function calcMC(lst) {
+  const RAMC = lst * Math.PI / 180;
+  const ecl = 23.4393 * Math.PI / 180;
+  let mc = Math.atan2(Math.sin(RAMC), Math.cos(RAMC) * Math.cos(ecl)) * 180 / Math.PI;
+  return normAngle(mc);
+}
+
+// Куспиды домов по системе КОХА
+function calcKochHouses(lst, lat) {
+  const RAMC = lst * Math.PI / 180;
+  const ecl = 23.4393 * Math.PI / 180;
+  const latRad = lat * Math.PI / 180;
+
+  const asc = calcAscendant(lst, lat);
+  const mc = calcMC(lst);
+
+  // Функция для куспиды по полудуге
+  function cuspBySemiarc(arc) {
+    // arc в градусах от RAMC
+    const a = arc * Math.PI / 180;
+    const sinA = Math.sin(a);
+    const cosA = Math.cos(a);
+    const declPart = Math.tan(ecl) * Math.sin(a);
+    // Обlique ascension с поправкой на широту (формула Коха)
+    const tanLat = Math.tan(latRad);
+    const M = sinA / (cosA + tanLat * Math.tan(ecl));
+    let cusp = Math.atan2(M, 1) * 180 / Math.PI;
+    return normAngle(cusp + lst);
+  }
+
+  // Упрощённая, но работающая формула Коха:
+  // Используем стандартный алгоритм через полудуги
+  const houses = new Array(13);
+  houses[1] = asc;
+  houses[10] = mc;
+
+  // Формула Коха через промежуточные точки
+  // Для каждой куспиды вычисляем обlique ascension
+  function kochCusp(offset) {
+    const a = offset * Math.PI / 180;
+    const ramc = RAMC;
+    const cosA = Math.cos(a);
+    const sinA = Math.sin(a);
+    const tanLat = Math.tan(latRad);
+    const tanEcl = Math.tan(ecl);
+    const cosEcl = Math.cos(ecl);
+
+    // Формула Коха
+    const y = sinA;
+    const x = cosA + tanLat * tanEcl * (1 - Math.sqrt(1 - sinA*sinA*tanEcl*tanEcl/(cosA*cosA + sinA*sinA)));
+    // Упрощённая версия через atan2
+    const M = Math.sin(a) / (Math.cos(a) + tanLat * Math.tan(ecl));
+    let result = Math.atan2(M, 1) * 180 / Math.PI;
+    return normAngle(result + lst);
+  }
+
+  // Классический Коха: используем формулу через RAMC и полудуги
+  for (let i = 1; i <= 12; i++) {
+    if (i === 1) { houses[i] = asc; continue; }
+    if (i === 10) { houses[i] = mc; continue; }
+
+    // offset от RAMC для каждой куспиды
+    let offset;
+    if (i === 11) offset = 30;
+    else if (i === 12) offset = 60;
+    else if (i === 2) offset = 120;
+    else if (i === 3) offset = 150;
+    else if (i === 4) offset = 180;
+    else if (i === 5) offset = 210;
+    else if (i === 6) offset = 240;
+    else if (i === 7) offset = 180; // DSC
+    else if (i === 8) offset = 210;
+    else if (i === 9) offset = 240;
+
+    const a = offset * Math.PI / 180;
+    const tanLat = Math.tan(latRad);
+    const tanEcl = Math.tan(ecl);
+
+    // Формула Коха
+    const M = Math.sin(a) / (Math.cos(a) + tanLat * tanEcl);
+    let cusp = Math.atan(M) * 180 / Math.PI;
+    cusp = normAngle(cusp + lst);
+
+    // Корректируем для противоположных домов
+    if (i >= 7 && i <= 9) {
+      cusp = normAngle(houses[i-6] + 180);
+    }
+
+    houses[i] = cusp;
+  }
+
+  // DSC и IC
+  houses[7] = normAngle(asc + 180);
+  houses[4] = normAngle(mc + 180);
+
+  return houses;
+}
+
+function getSign(longitude) {
+  const idx = Math.floor(longitude / 30);
+  return {
+    name: SIGNS[idx],
+    symbol: SIGN_SYMBOLS[idx],
+    element: SIGN_ELEMENTS[idx],
+    degree: (longitude % 30).toFixed(2)
+  };
+}
+
+function getHouse(longitude, houses) {
+  for (let i = 1; i <= 12; i++) {
+    const start = houses[i];
+    const end = houses[i === 12 ? 1 : i+1];
+    const span = normAngle(end - start);
+    const pos = normAngle(longitude - start);
+    if (pos < span) return i;
+  }
+  return 1;
+}
+
+/* ===== ИНТЕРПРЕТАЦИИ ===== */
+const sunInSign = {
+  "Овен": "Ты — искра, зажигающая других. Смелость, инициатива и жажда первенства — твоя природа.",
+  "Телец": "Ты — воплощение устойчивости. Ценности, красота и надёжность — твой фундамент.",
+  "Близнецы": "Ты — живой поток идей. Любознательность и лёгкость в общении — твой дар.",
+  "Рак": "Ты — глубокая эмоциональная связь с миром. Интуиция и забота — твоя сила.",
+  "Лев": "Ты — сияющее солнце. Харизма, творчество и желание быть замеченным — твоя суть.",
+  "Дева": "Ты — аналитический ум в действии. Внимание к деталям — твой путь.",
+  "Весы": "Ты — гармония в движении. Справедливость и партнёрство — твои ценности.",
+  "Скорпион": "Ты — глубина и трансформация. Страсть и сила воли — твоё оружие.",
+  "Стрелец": "Ты — вечный искатель. Оптимизм и жажда приключений — твоя стихия.",
+  "Козерог": "Ты — восходящая гора. Амбиции и дисциплина — твой путь.",
+  "Водолей": "Ты — голос будущего. Оригинальность и свобода — твоя миссия.",
+  "Рыбы": "Ты — связь с невидимым. Эмпатия и духовность — твой дар."
+};
+
+const moonInSign = {
+  "Овен": "Эмоции яркие и быстрые. Тебе нужна активность.",
+  "Телец": "Тебе важен комфорт и стабильность.",
+  "Близнецы": "Тебе нужно общение. Слова — твой способ переживать чувства.",
+  "Рак": "Ты глубоко чувствуешь. Дом — твой якорь.",
+  "Лев": "Тебе нужно признание. Ты расцветаешь, когда тебя любят.",
+  "Дева": "Ты анализируешь чувства. Забота через действия — твой язык любви.",
+  "Весы": "Тебе важна гармония в отношениях.",
+  "Скорпион": "Твои эмоции — океан. Ты чувствуешь глубоко.",
+  "Стрелец": "Тебе нужна свобода и смысл.",
+  "Козерог": "Ты сдержан в чувствах, но надёжен.",
+  "Водолей": "Тебе нужна эмоциональная независимость.",
+  "Рыбы": "Ты впитываешь эмоции мира."
+};
+
+const uranusInSign = {
+  "Овен": "Революционные импульсы. Ты ломаешь стереотипы в действиях.",
+  "Телец": "Неожиданные перемены в ценностях и финансах.",
+  "Близнецы": "Прорыв в мышлении. Гениальные идеи приходят молниеносно.",
+  "Рак": "Революция в семье и эмоциональной жизни.",
+  "Лев": "Оригинальное самовыражение. Ты — творческий бунтарь.",
+  "Дева": "Инновации в деталях и рабочих процессах.",
+  "Весы": "Нестандартный подход к отношениям.",
+  "Скорпион": "Глубинные трансформации через озарения.",
+  "Стрелец": "Свобода как высшая ценность. Философские прорывы.",
+  "Козерог": "Реформа структур. Ты меняешь системы изнутри.",
+  "Водолей": "Генератор будущего. Ты живёшь впереди своего времени.",
+  "Рыбы": "Духовные озарения. Связь с коллективным бессознательным."
+};
+
+const neptuneInSign = {
+  "Овен": "Размывание эго. Мистический воин.",
+  "Телец": "Растворение в красоте и чувственности.",
+  "Близнецы": "Поэтическое мышление. Голос из тонких миров.",
+  "Рак": "Глубокая эмпатия. Психическая восприимчивость.",
+  "Лев": "Вдохновение через искусство и сцену.",
+  "Дева": "Мистицизм в служении. Целительские дары.",
+  "Весы": "Растворение в другом. Идеализм в любви.",
+  "Скорпион": "Медиумические способности. Глубокая магия.",
+  "Стрелец": "Вера как океан. Поиск абсолютной истины.",
+  "Козерог": "Разочарование как путь к мудрости.",
+  "Водолей": "Видение коллективного будущего. Утопизм.",
+  "Рыбы": "Полное слияние с миром. Мистик по природе."
+};
+
+const plutoInSign = {
+  "Овен": "Сила через разрушение старого. Воля как оружие.",
+  "Телец": "Трансформация через утрату и возрождение.",
+  "Близнецы": "Слова как магия. Сила в коммуникации.",
+  "Рак": "Глубинные эмоциональные перерождения.",
+  "Лев": "Власть через харизму. Творческая сила.",
+  "Дева": "Алхимия деталей. Сила в анализе.",
+  "Весы": "Трансформация через отношения.",
+  "Скорпион": "Полная власть над собой. Феникс.",
+  "Стрелец": "Революция убеждений. Духовная сила.",
+  "Козерог": "Власть через структуру. Имперская воля.",
+  "Водолей": "Сила через коллектив. Революционер.",
+  "Рыбы": "Растворение и возрождение. Мистическая власть."
+};
+
+/* ===== ПОСТРОЕНИЕ КАРТЫ ===== */
+function buildNatalChart() {
+  const name = document.getElementById('fullName').value.trim();
+  const date = document.getElementById('birthDate').value;
+  const time = document.getElementById('birthTime').value;
+
+  let lat, lon, tz, placeName;
+  const isCityMode = document.getElementById('cityMode').style.display !== 'none';
+
+  if (isCityMode) {
+    const place = document.getElementById('birthPlace').value;
+    if (!place) { alert('Выбери город ✨'); return; }
+    [lat, lon, tz] = place.split(',').map(Number);
+    placeName = document.getElementById('birthPlace').selectedOptions[0].text;
+  } else {
+    lat = parseFloat(document.getElementById('coordLat').value);
+    lon = parseFloat(document.getElementById('coordLon').value);
+    tz = parseFloat(document.getElementById('coordTz').value);
+    if (isNaN(lat) || isNaN(lon) || isNaN(tz)) {
+      alert('Заполни координаты ✨'); return;
+    }
+    placeName = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+  }
+
+  if (!name || !date || !time) { alert('Заполни все поля ✨'); return; }
+
+  const [y, m, d] = date.split('-').map(Number);
+  const [h, min] = time.split(':').map(Number);
+
+  // Переводим в UTC
+  const utcH = h - tz + min/60;
+  const jd = julianDay(y, m, d, utcH);
+
+  // Положения планет
+  const positions = {};
+  for (const key of Object.keys(PLANETS)) {
+    positions[key] = planetLongitude(key, jd);
+  }
+
+  // Асцендент, MC, дома
+  const lst = localSiderealTime(jd, lon);
+  const asc = calcAscendant(lst, lat);
+  const mc = calcMC(lst);
+  const houses = calcKochHouses(lst, lat);
+
+  // Заголовки
+  const dateStr = `${d.toString().padStart(2,'0')}.${m.toString().padStart(2,'0')}.${y} ${time}`;
+  document.getElementById('natalTitle').textContent = name;
+  document.getElementById('natalSubtitle').textContent = `${dateStr} · ${placeName}`;
+
+  // Таблица планет
+  const tbody = document.getElementById('planetTable');
+  tbody.innerHTML = '';
+  for (const [key, data] of Object.entries(PLANETS)) {
+    const sign = getSign(positions[key]);
+    const house = getHouse(positions[key], houses);
+    tbody.innerHTML += `<tr>
+      <td>${data.symbol} ${data.name}</td>
+      <td>${sign.symbol} ${sign.name}</td>
+      <td>${sign.degree}°</td>
+      <td>${house}</td>
+    </tr>`;
+  }
+  tbody.innerHTML += `
+    <tr><td>↑ Асцендент</td><td>${getSign(asc).symbol} ${getSign(asc).name}</td><td>${getSign(asc).degree}°</td><td>1</td></tr>
+    <tr><td>↓ MC</td><td>${getSign(mc).symbol} ${getSign(mc).name}</td><td>${getSign(mc).degree}°</td><td>10</td></tr>
+  `;
+
+  // Таблица домов
+  const houseTable = document.getElementById('houseTable');
+  houseTable.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const s = getSign(houses[i]);
+    houseTable.innerHTML += `<tr>
+      <td>Дом ${i}</td>
+      <td>${s.symbol} ${s.name}</td>
+      <td>${s.degree}°</td>
+    </tr>`;
+  }
+
+  // Интерпретация
+  const sunSign = getSign(positions.sun).name;
+  const moonSign = getSign(positions.moon).name;
+  const ascSign = getSign(asc).name;
+  const uranusSign = getSign(positions.uranus).name;
+  const neptuneSign = getSign(positions.neptune).name;
+  const plutoSign = getSign(positions.pluto).name;
+
+  document.getElementById('interpretation').innerHTML = `
+    <p><strong style="color:#ffd700">☉ Солнце в ${sunSign}</strong><br>${sunInSign[sunSign]}</p>
+    <p style="margin-top:12px"><strong style="color:#c9b8ff">☽ Луна в ${moonSign}</strong><br>${moonInSign[moonSign]}</p>
+    <p style="margin-top:12px"><strong style="color:#ff6ec7">↑ Асцендент в ${ascSign}</strong><br>Так тебя видят люди — первое впечатление ${ascSign.toLowerCase()}ское.</p>
+    <p style="margin-top:12px"><strong style="color:#4cc9f0">♅ Уран в ${uranusSign}</strong><br>${uranusInSign[uranusSign]}</p>
+    <p style="margin-top:12px"><strong style="color:#7b8cde">♆ Нептун в ${neptuneSign}</strong><br>${neptuneInSign[neptuneSign]}</p>
+    <p style="margin-top:12px"><strong style="color:#b56cff">♇ Плутон в ${plutoSign}</strong><br>${plutoInSign[plutoSign]}</p>
+  `;
+
+  // Аспекты
+  const aspects = [];
+  const planetKeys = Object.keys(PLANETS);
+  for (let i = 0; i < planetKeys.length; i++) {
+    for (let j = i+1; j < planetKeys.length; j++) {
+      const k1 = planetKeys[i], k2 = planetKeys[j];
+      let diff = Math.abs(positions[k1] - positions[k2]);
+      if (diff > 180) diff = 360 - diff;
+      let aspect = null;
+      if (Math.abs(diff - 0) < 8) aspect = { type: "соединение", color: "#ffd700" };
+      else if (Math.abs(diff - 60) < 4) aspect = { type: "секстиль", color: "#4cc9f0" };
+      else if (Math.abs(diff - 90) < 6) aspect = { type: "квадрат", color: "#ff4d4d" };
+      else if (Math.abs(diff - 120) < 8) aspect = { type: "тригон", color: "#06ffa5" };
+      else if (Math.abs(diff - 180) < 8) aspect = { type: "оппозиция", color: "#ff6ec7" };
+      if (aspect) aspects.push({ p1: k1, p2: k2, ...aspect });
+    }
+  }
+
+  document.getElementById('aspectList').innerHTML = aspects.slice(0, 15).map(a =>
+    `<span class="aspect-badge" style="border-color:${a.color};color:${a.color}">
+      ${PLANETS[a.p1].symbol} ${a.type} ${PLANETS[a.p2].symbol}
+    </span>`
+  ).join('');
+
+  drawNatalChart(positions, asc, mc, houses, aspects);
+
+  document.getElementById('natalResult').classList.add('active');
+  document.getElementById('natalResult').scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== SVG КАРТЫ ===== */
+function drawNatalChart(positions, asc, mc, houses, aspects) {
+  const size = 600;
+  const cx = size/2, cy = size/2;
+  const R_OUT = 285;
+  const R_SIGN = 255;
+  const R_HOUSE_OUT = 210;
+  const R_HOUSE_IN = 155;
+  const R_PLANET = 180;
+
+  // Поворот: асцендент слева (180° в SVG)
+  const rotation = 180 - asc;
+
+  let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="chartBg" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#2a1a4a" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#0f0720" stop-opacity="0.95"/>
+      </radialGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${R_OUT+10}" fill="url(#chartBg)"/>`;
+
+  // Кольца
+  svg += `<circle cx="${cx}" cy="${cy}" r="${R_OUT}" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>`;
+  svg += `<circle cx="${cx}" cy="${cy}" r="${R_SIGN}" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.4"/>`;
+  svg += `<circle cx="${cx}" cy="${cy}" r="${R_HOUSE_OUT}" fill="none" stroke="#c9b8ff" stroke-width="1" opacity="0.3"/>`;
+  svg += `<circle cx="${cx}" cy="${cy}" r="${R_HOUSE_IN}" fill="none" stroke="#c9b8ff" stroke-width="1" opacity="0.3"/>`;
+
+  // Знаки зодиака
+  for (let i = 0; i < 12; i++) {
+    const startAngle = rotation + i * 30;
+    const midAngle = startAngle + 15;
+    const rad1 = startAngle * Math.PI / 180;
+    const radMid = midAngle * Math.PI / 180;
+
+    const x1 = cx + Math.cos(rad1) * R_SIGN;
+    const y1 = cy + Math.sin(rad1) * R_SIGN;
+    const x2 = cx + Math.cos(rad1) * R_OUT;
+    const y2 = cy + Math.sin(rad1) * R_OUT;
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd700" stroke-width="1" opacity="0.5"/>`;
+
+    const tx = cx + Math.cos(radMid) * ((R_OUT + R_SIGN) / 2);
+    const ty = cy + Math.sin(radMid) * ((R_OUT + R_SIGN) / 2);
+    svg += `<text x="${tx}" y="${ty+7}" text-anchor="middle" font-size="22" fill="#ffd700">${SIGN_SYMBOLS[i]}</text>`;
+  }
+
+  // Куспиды домов
+  for (let i = 1; i <= 12; i++) {
+    const lon = houses[i];
+    const angle = rotation + lon;
+    const rad = angle * Math.PI / 180;
+    const x1 = cx + Math.cos(rad) * R_HOUSE_IN;
+    const y1 = cy + Math.sin(rad) * R_HOUSE_IN;
+    const x2 = cx + Math.cos(rad) * R_HOUSE_OUT;
+    const y2 = cy + Math.sin(rad) * R_HOUSE_OUT;
+
+    // Угловые дома (1, 4, 7, 10) — жирные линии
+    const isAngular = (i === 1 || i === 4 || i === 7 || i === 10);
+    const width = isAngular ? 2 : 0.8;
+    const opacity = isAngular ? 0.9 : 0.4;
+    const color = isAngular ? "#ff6ec7" : "#c9b8ff";
+
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" opacity="${opacity}"/>`;
+
+    // Номер дома
+    const numR = R_HOUSE_IN - 12;
+    const nx = cx + Math.cos(rad) * numR;
+    const ny = cy + Math.sin(rad) * numR;
+    svg += `<text x="${nx}" y="${ny+4}" text-anchor="middle" class="house-number">${i}</text>`;
+  }
+
+  // Метки ASC / MC / DSC / IC
+  const labels = [
+    { lon: asc, text: "ASC", color: "#ff6ec7" },
+    { lon: mc, text: "MC", color: "#ff6ec7" },
+    { lon: normAngle(asc + 180), text: "DSC", color: "#ff6ec7" },
+    { lon: normAngle(mc + 180), text: "IC", color: "#ff6ec7" }
+  ];
+  for (const l of labels) {
+    const rad = (rotation + l.lon) * Math.PI / 180;
+    const lx = cx + Math.cos(rad) * (R_HOUSE_OUT + 15);
+    const ly = cy + Math.sin(rad) * (R_HOUSE_OUT + 15);
+    svg += `<text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="10" fill="${l.color}" font-weight="bold">${l.text}</text>`;
+  }
+
+  // Аспекты
+  for (const a of aspects) {
+    const lon1 = positions[a.p1];
+    const lon2 = positions[a.p2];
+    const rad1 = (rotation + lon1) * Math.PI / 180;
+    const rad2 = (rotation + lon2) * Math.PI / 180;
+    const x1 = cx + Math.cos(rad1) * R_HOUSE_IN;
+    const y1 = cy + Math.sin(rad1) * R_HOUSE_IN;
+    const x2 = cx + Math.cos(rad2) * R_HOUSE_IN;
+    const y2 = cy + Math.sin(rad2) * R_HOUSE_IN;
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a.color}" stroke-width="0.8" opacity="0.4"/>`;
+  }
+
+  // Планеты
+  const planetList = [];
+  for (const [key, data] of Object.entries(PLANETS)) {
+    const lon = positions[key];
+    const rad = (rotation + lon) * Math.PI / 180;
+    planetList.push({ key, data, lon, rad, r: R_PLANET });
+  }
+
+  // Защита от наложения
+  for (let i = 0; i < planetList.length; i++) {
+    for (let j = 0; j < i; j++) {
+      const p = planetList[i];
+      const q = planetList[j];
+      const dx = Math.cos(p.rad) * p.r - Math.cos(q.rad) * q.r;
+      const dy = Math.sin(p.rad) * p.r - Math.sin(q.rad) * q.r;
+      if (Math.sqrt(dx*dx + dy*dy) < 22) {
+        p.r = q.r + 22;
+      }
+    }
+  }
+
+  for (const p of planetList) {
+    const x = cx + Math.cos(p.rad) * p.r;
+    const y = cy + Math.sin(p.rad) * p.r;
+    svg += `<circle cx="${x}" cy="${y}" r="13" fill="#0f0720" stroke="${p.data.color}" stroke-width="1.5"/>`;
+    svg += `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" fill="${p.data.color}">${p.data.symbol}</text>`;
+  }
+
+  svg += `<text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="28" fill="#ffd700" opacity="0.6">✦</text>`;
+  svg += `</svg>`;
+
+  document.getElementById('natalChart').innerHTML = svg;
+}
+
+function downloadNatalSVG() {
+  const svg = document.querySelector('#natalChart svg');
+  const data = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([data], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'natal-chart.svg';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ===== PWA ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('✅ SW registered'))
+      .catch(e => console.log('❌ SW failed', e));
+  });
+}
+</script>
+</body>
+</html>

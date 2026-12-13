@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Астра — Поддержать проект</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9d4edd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Астра">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* ===== Страница поддержки ===== */
+  .support-hero {
+    text-align: center;
+    padding: 30px 20px 10px;
+  }
+  .support-hero .big-heart {
+    font-size: 4rem;
+    animation: heartbeat 1.6s ease infinite;
+    display: inline-block;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  .phone-box {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,215,0,0.35);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 18px 0;
+    text-align: center;
+  }
+  .phone-box .bank {
+    color: #c9b8ff;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .phone-box .phone {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: #ffd700;
+    letter-spacing: 2px;
+    user-select: all;
+    cursor: pointer;
+  }
+  .copy-btn {
+    margin-top: 14px;
+    padding: 10px 22px;
+    width: auto;
+    display: inline-block;
+    background: rgba(255,215,0,0.12);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    font-size: 0.9rem;
+    border-radius: 30px;
+  }
+  .copy-btn:hover { background: rgba(255,215,0,0.25); }
+  .copy-btn.copied {
+    background: rgba(6,255,165,0.15);
+    border-color: #06ffa5;
+    color: #06ffa5;
+  }
+
+  .steps {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 10px;
+  }
+  .step {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: #e8dcff;
+    line-height: 1.55;
+    font-size: 0.95rem;
+  }
+  .step .num {
+    min-width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #9d4edd, #ff6ec7);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .author-card {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-top: 18px;
+  }
+  .author-card .avatar {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffd700, #ff6ec7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: #1a0a3a; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .author-card a {
+    color: #ffd700; text-decoration: none;
+    border-bottom: 1px dashed rgba(255,215,0,0.4);
+  }
+  .author-card a:hover { border-bottom-style: solid; }
+
+  .thanks-note {
+    text-align: center;
+    color: #8a7ab0;
+    font-size: 0.85rem;
+    margin-top: 22px;
+    line-height: 1.6;
+  }
+
+  /* Тост «скопировано» */
+  .toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: rgba(6,255,165,0.15);
+    border: 1px solid #06ffa5;
+    color: #06ffa5;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.35s ease;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<button class="burger" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <h2>✦ АСТРА ✦</h2>
+    <p>ONLINE</p>
+  </div>
+  <nav class="nav">
+    <a class="nav-link" href="index.html" data-page="home"><span class="icon">🔮</span><span>Нумерология</span></a>
+    <a class="nav-link" href="natal.html"><span class="icon">🌌</span><span>Натальная карта</span></a>
+    <a class="nav-link" href="index.html" data-page="astrology"><span class="icon">♈</span><span>Астрология</span></a>
+    <a class="nav-link" href="index.html" data-page="psychotest"><span class="icon">🧠</span><span>Психотест</span></a>
+    <a class="nav-link" href="index.html" data-page="divination"><span class="icon">🎴</span><span>Гадание</span></a>
+    <a class="nav-link" href="index.html" data-page="tarot"><span class="icon">🃏</span><span>Таро дня</span></a>
+    <a class="nav-link" href="index.html" data-page="moon"><span class="icon">🌙</span><span>Лунный день</span></a>
+    <div class="nav-item active"><span class="icon">☕</span><span>Поддержать</span></div>
+  </nav>
+  <div class="sidebar-footer">© 2026 Астра · Создано с ✨</div>
+</aside>
+
+<main class="content">
+  <div class="page-header">
+    <h1>☕ Отблагодарить разработчика</h1>
+    <p>Астра — бесплатный проект без рекламы и подписок. Если сервис тебе помог — поддержни любую суммой, это лучшая мотивация развивать его дальше 💜</p>
+  </div>
+
+  <div class="card">
+    <div class="support-hero">
+      <span class="big-heart">💜</span>
+    </div>
+
+    <div class="phone-box">
+      <div class="bank">Банк Wildberries · СБП</div>
+      <div class="phone" id="phoneMain" onclick="copyPhone('89951410341')">8 995 141-03-41</div>
+      <button class="copy-btn" onclick="copyPhone('89951410341')">📋 Скопировать номер</button>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>Открой приложение своего банка → раздел <strong>«СБП»</strong> или «Перевод по номеру телефона».</div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>Вставь номер <strong>+7 995 141-03-41</strong> — банк сам подставит получателя (Банк Вайлдберриз).</div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>Введи любую комфортную сумму и подтверди. Переводы по СБП — без комиссии.</div>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <div class="avatar">V</div>
+      <div>
+        <strong style="color:#fff">Вадим Дадаев</strong> — автор проекта<br>
+        Репозитории и другие эксперименты:
+        <a href="https://github.com/DadaevV2" target="_blank">github.com/DadaevV2</a>
+      </div>
+    </div>
+
+    <div class="thanks-note">
+      Каждая благодарность — это новый раздел, больше городов и точные эфемериды.<br>
+      Спасибо, что ты с нами ✨
+    </div>
+  </div>
+
+  <footer>Астра · Проект развивается благодаря тебе 💜</footer>
+</main>
+
+<div class="toast" id="toast">✓ Номер скопирован</div>
+
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function copyPhone(raw) {
+  const text = raw;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('✓ Номер ' + text + ' скопирован');
+  }).catch(() => {
+    // Фолбэк для старых браузеров
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✓ Номер ' + text + ' скопирован');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Астра — Нумерология и астрология",
+  "short_name": "Астра",
+  "description": "Натальная карта, нумерология, таро, психотест и лунный день",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0720",
+  "theme_color": "#9d4edd",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

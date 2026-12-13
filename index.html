@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Астра — Твой личный символ</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9d4edd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Астра">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<!-- SEO -->
+<meta name="description" content="Нумерология, астрология, натальная карта, таро, психотест — узнай свой личный символ">
+<meta property="og:title" content="Астра — Твой личный символ">
+<meta property="og:description" content="Число судьбы, натальная карта, знак зодиака, карта дня и лунный календарь">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<button class="burger" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <h2>✦ АСТРА ✦</h2>
+    <p>ONLINE</p>
+  </div>
+  <nav class="nav">
+    <div class="nav-item active" data-page="home">
+      <span class="icon">🔮</span><span>Нумерология</span>
+    </div>
+    <a class="nav-link" href="natal.html">
+      <span class="icon">🌌</span><span>Натальная карта</span>
+    </a>
+    <div class="nav-item" data-page="astrology">
+      <span class="icon">♈</span><span>Астрология</span>
+    </div>
+    <div class="nav-item" data-page="psychotest">
+      <span class="icon">🧠</span><span>Психотест</span>
+    </div>
+    <div class="nav-item" data-page="divination">
+      <span class="icon">🎴</span><span>Гадание</span>
+    </div>
+    <div class="nav-item" data-page="tarot">
+      <span class="icon">🃏</span><span>Таро дня</span>
+    </div>
+    <div class="nav-item" data-page="moon">
+      <span class="icon">🌙</span><span>Лунный день</span>
+    </div>
+    <a class="nav-link" href="support.html">
+      <span class="icon">☕</span><span>Поддержать</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    © 2026 Астра · Создано с ✨
+  </div>
+</aside>
+
+<main class="content">
+
+  <!-- ========== НУМЕРОЛОГИЯ ========== -->
+  <section class="page active" id="home">
+    <div class="page-header">
+      <h1>Число судьбы</h1>
+      <p>Введи своё имя и дату рождения — узнай личный символ и число, которое ведёт тебя по жизни</p>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Твоё имя</label>
+        <input type="text" id="name" placeholder="Например, Анна">
+      </div>
+      <div class="form-group">
+        <label>Дата рождения</label>
+        <input type="date" id="birthdate">
+      </div>
+      <button onclick="calculateNumerology()">✨ Раскрыть судьбу</button>
+    </div>
+    <div class="card result" id="numResult">
+      <div class="number-display">
+        <div class="num" id="destinyNumber">—</div>
+        <div class="label">Число судьбы</div>
+      </div>
+      <div class="mandala-wrap" id="mandala"></div>
+      <div class="description" id="numDescription"></div>
+      <button onclick="downloadSVG()">⬇ Скачать символ</button>
+    </div>
+  </section>
+
+  <!-- ========== АСТРОЛОГИЯ ========== -->
+  <section class="page" id="astrology">
+    <div class="page-header">
+      <h1>Твоя стихия</h1>
+      <p>Узнай свой знак зодиака и стихию, которая определяет твою природу</p>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Дата рождения</label>
+        <input type="date" id="astroDate">
+      </div>
+      <button onclick="calculateAstro()">🌟 Узнать стихию</button>
+    </div>
+    <div class="card result" id="astroResult">
+      <div class="big-symbol">
+        <div class="num" id="astroSymbol">♈</div>
+        <div class="label" id="astroSign">—</div>
+      </div>
+      <div class="description" id="astroDescription"></div>
+    </div>
+  </section>
+
+  <!-- ========== ПСИХОТЕСТ ========== -->
+  <section class="page" id="psychotest">
+    <div class="page-header">
+      <h1>Твой архетип</h1>
+      <p>5 коротких вопросов — и ты узнаешь, какой архетип управляет твоей жизнью</p>
+    </div>
+    <div class="card">
+      <div id="questions"></div>
+      <button onclick="submitTest()">🔍 Узнать архетип</button>
+    </div>
+    <div class="card result" id="testResult">
+      <div class="big-symbol">
+        <div class="num" id="archetypeSymbol">🦁</div>
+        <div class="label" id="archetypeName">—</div>
+      </div>
+      <div class="description" id="archetypeDescription"></div>
+    </div>
+  </section>
+
+  <!-- ========== ГАДАНИЕ ========== -->
+  <section class="page" id="divination">
+    <div class="page-header">
+      <h1>Предсказание дня</h1>
+      <p>Сосредоточься на вопросе и нажми кнопку — вселенная ответит</p>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Твой вопрос (необязательно)</label>
+        <input type="text" id="divQuestion" placeholder="Что меня ждёт?">
+      </div>
+      <button onclick="divinate()">🎴 Получить ответ</button>
+    </div>
+    <div class="card result" id="divResult">
+      <div class="description" id="divAnswer"></div>
+    </div>
+  </section>
+
+  <!-- ========== ТАРО ========== -->
+  <section class="page" id="tarot">
+    <div class="page-header">
+      <h1>Карта дня</h1>
+      <p>Одна карта из 22 старших арканов — послание на сегодня</p>
+    </div>
+    <div class="card">
+      <button onclick="drawTarot()">🃏 Открыть карту</button>
+    </div>
+    <div class="card result" id="tarotResult">
+      <div class="tarot-card">
+        <div class="symbol" id="tarotSymbol">✦</div>
+        <div class="roman" id="tarotRoman">—</div>
+        <div class="name" id="tarotName">—</div>
+      </div>
+      <div class="description" id="tarotDescription"></div>
+    </div>
+  </section>
+
+  <!-- ========== ЛУНА ========== -->
+  <section class="page" id="moon">
+    <div class="page-header">
+      <h1>Лунный день</h1>
+      <p>Фаза луны и энергия сегодняшнего дня</p>
+    </div>
+    <div class="card">
+      <div class="moon-visual" id="moonVisual"></div>
+      <div class="number-display">
+        <div class="num" id="moonDay">—</div>
+        <div class="label" id="moonPhase">—</div>
+      </div>
+      <div class="description" id="moonDescription"></div>
+    </div>
+  </section>
+
+  <footer>Астра · Все расчёты носят развлекательный характер ✨</footer>
+</main>
+
+<script>
+/* ===== НАВИГАЦИЯ ===== */
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+const sidebar = document.getElementById('sidebar');
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.page;
+    navItems.forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    pages.forEach(p => p.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    if (window.innerWidth <= 900) sidebar.classList.remove('open');
+  });
+});
+function toggleSidebar() { sidebar.classList.toggle('open'); }
+
+/* ===== НУМЕРОЛОГИЯ ===== */
+const meanings = {
+  1: { title: "Лидер · Первопроходец", text: "Ты — рождённый вести за собой. Независимость, амбиции и оригинальность — твои главные черты." },
+  2: { title: "Дипломат · Гармония", text: "Твоя сила — в сотрудничестве. Ты чувствуешь других людей на интуитивном уровне." },
+  3: { title: "Творец · Вдохновение", text: "В тебе живёт огонь творчества. Слова, образы, идеи — всё это течёт через тебя." },
+  4: { title: "Строитель · Надёжность", text: "Ты — фундамент, на котором держится мир. Дисциплина и трудолюбие — твои козыри." },
+  5: { title: "Искатель · Свобода", text: "Перемены — твоя стихия. Ты не боишься рисковать и пробовать новое." },
+  6: { title: "Хранитель · Любовь", text: "Твоё сердце открыто для заботы о других. Семья и красота — твоя сфера." },
+  7: { title: "Мистик · Мудрость", text: "Ты ищешь глубину во всём. Интуиция и аналитический ум делают тебя философом." },
+  8: { title: "Властитель · Успех", text: "Материальный мир — твоя стихия. Ты умеешь превращать идеи в реальность." },
+  9: { title: "Гуманист · Завершение", text: "Ты — старая душа с широкой картиной мира. Сострадание — твоё призвание." }
+};
+
+function reduceToSingle(n) {
+  while (n > 9) { n = String(n).split('').reduce((a,b) => a + parseInt(b), 0); }
+  return n || 1;
+}
+
+function calculateNumerology() {
+  const name = document.getElementById('name').value.trim();
+  const date = document.getElementById('birthdate').value;
+  if (!name || !date) { alert('Заполни все поля ✨'); return; }
+  const [y, m, d] = date.split('-').map(Number);
+  const sum = reduceToSingle(reduceToSingle(d) + reduceToSingle(m) + reduceToSingle(y));
+  const meaning = meanings[sum];
+  document.getElementById('destinyNumber').textContent = sum;
+  document.getElementById('numDescription').innerHTML =
+    `<h3>${meaning.title}</h3><p>${meaning.text}</p>`;
+  drawMandala(sum);
+  document.getElementById('numResult').classList.add('active');
+}
+
+function drawMandala(n) {
+  const size = 400, cx = size/2, cy = size/2;
+  const palette = [
+    ['#ffd700','#ff6ec7'],['#00f5d4','#9d4edd'],['#ff9e00','#ff006e'],
+    ['#7209b7','#3a86ff'],['#f72585','#4cc9f0'],['#06ffa5','#ffbe0b'],
+    ['#fb5607','#8338ec'],['#3a86ff','#ff006e'],['#80ffdb','#ff70a6']
+  ];
+  const [c1, c2] = palette[n-1];
+  const petals = n * 3;
+  let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="${c1}" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="190" fill="url(#bg)"/>`;
+  for (let i = 0; i < petals; i++) {
+    const angle = (i / petals) * Math.PI * 2;
+    const x = cx + Math.cos(angle) * 140;
+    const y = cy + Math.sin(angle) * 140;
+    svg += `<ellipse cx="${x}" cy="${y}" rx="30" ry="8"
+      transform="rotate(${angle*180/Math.PI} ${x} ${y})"
+      fill="url(#petal)" opacity="0.7"/>`;
+  }
+  for (let r = 40; r <= 120; r += 40) {
+    svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c1}" stroke-width="1" opacity="0.5"/>`;
+  }
+  svg += `<circle cx="${cx}" cy="${cy}" r="50" fill="url(#petal)" opacity="0.9"/>
+    <text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="50" font-weight="800" fill="#fff">${n}</text>`;
+  for (let i = 0; i < 24; i++) {
+    const angle = (i / 24) * Math.PI * 2;
+    const x = cx + Math.cos(angle) * 180;
+    const y = cy + Math.sin(angle) * 180;
+    svg += `<circle cx="${x}" cy="${y}" r="3" fill="${c1}"/>`;
+  }
+  svg += `</svg>`;
+  document.getElementById('mandala').innerHTML = svg;
+}
+
+function downloadSVG() {
+  const svg = document.querySelector('#mandala svg');
+  const data = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([data], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'my-symbol.svg'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ===== АСТРОЛОГИЯ ===== */
+const zodiac = [
+  { sign: "Козерог", symbol: "♑", element: "Земля", from: [12,22], to: [1,19],
+    desc: "Ты — воплощение дисциплины и амбиций. Земля даёт тебе устойчивость и терпение." },
+  { sign: "Водолей", symbol: "♒", element: "Воздух", from: [1,20], to: [2,18],
+    desc: "Свободолюбивый мыслитель и новатор. Воздух наделяет тебя оригинальностью." },
+  { sign: "Рыбы", symbol: "♓", element: "Вода", from: [2,19], to: [3,20],
+    desc: "Глубокая интуиция и эмпатия — твои дары. Вода делает тебя чувствительным." },
+  { sign: "Овен", symbol: "♈", element: "Огонь", from: [3,21], to: [4,19],
+    desc: "Первопроходец и воин. Огонь даёт тебе смелость и способность зажигать других." },
+  { sign: "Телец", symbol: "♉", element: "Земля", from: [4,20], to: [5,20],
+    desc: "Ты ценишь стабильность и красоту. Земля наделяет тебя надёжностью." },
+  { sign: "Близнецы", symbol: "♊", element: "Воздух", from: [5,21], to: [6,20],
+    desc: "Любознательный ум и лёгкость в общении. Воздух делает тебя остроумным." },
+  { sign: "Рак", symbol: "♋", element: "Вода", from: [6,21], to: [7,22],
+    desc: "Хранитель домашнего очага. Вода даёт тебе глубокую эмоциональность." },
+  { sign: "Лев", symbol: "♌", element: "Огонь", from: [7,23], to: [8,22],
+    desc: "Прирождённый лидер и творец. Огонь наделяет тебя харизмой." },
+  { sign: "Дева", symbol: "♍", element: "Земля", from: [8,23], to: [9,22],
+    desc: "Аналитический ум и внимание к деталям. Земля даёт тебе практичность." },
+  { sign: "Весы", symbol: "♎", element: "Воздух", from: [9,23], to: [10,22],
+    desc: "Эстет и дипломат. Воздух наделяет тебя чувством гармонии." },
+  { sign: "Скорпион", symbol: "♏", element: "Вода", from: [10,23], to: [11,21],
+    desc: "Глубина и трансформация — твоя стихия. Вода даёт тебе проницательность." },
+  { sign: "Стрелец", symbol: "♐", element: "Огонь", from: [11,22], to: [12,21],
+    desc: "Вечный искатель истины. Огонь делает тебя оптимистом и философом." }
+];
+
+function getZodiac(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  for (const z of zodiac) {
+    const [fm, fd] = z.from, [tm, td] = z.to;
+    if (fm === tm) {
+      if (m === fm && d >= fd && d <= td) return z;
+    } else {
+      if ((m === fm && d >= fd) || (m === tm && d <= td)) return z;
+    }
+  }
+  return zodiac[0];
+}
+
+function calculateAstro() {
+  const date = document.getElementById('astroDate').value;
+  if (!date) { alert('Укажи дату рождения ✨'); return; }
+  const z = getZodiac(date);
+  document.getElementById('astroSymbol').textContent = z.symbol;
+  document.getElementById('astroSign').textContent = `${z.sign} · ${z.element}`;
+  document.getElementById('astroDescription').innerHTML =
+    `<h3>${z.sign} — стихия ${z.element}</h3><p>${z.desc}</p>`;
+  document.getElementById('astroResult').classList.add('active');
+}
+
+/* ===== ПСИХОТЕСТ ===== */
+const questions = [
+  { q: "Как ты проводишь идеальные выходные?",
+    opts: [
+      { t: "leader", text: "Организую встречу с друзьями" },
+      { t: "sage", text: "Читаю книгу или учусь новому" },
+      { t: "creator", text: "Рисую, пишу, мастерю" },
+      { t: "caregiver", text: "Помогаю близким" }
+    ]},
+  { q: "Что для тебя важнее всего?",
+    opts: [
+      { t: "leader", text: "Достижение целей" },
+      { t: "sage", text: "Понимание мира" },
+      { t: "creator", text: "Самовыражение" },
+      { t: "caregiver", text: "Гармония в отношениях" }
+    ]},
+  { q: "В конфликтной ситуации ты...",
+    opts: [
+      { t: "leader", text: "Беру инициативу" },
+      { t: "sage", text: "Анализирую причины" },
+      { t: "creator", text: "Ищу нестандартный выход" },
+      { t: "caregiver", text: "Стараюсь всех помирить" }
+    ]},
+  { q: "Какой комплимент тебе приятнее?",
+    opts: [
+      { t: "leader", text: "«Ты настоящий лидер»" },
+      { t: "sage", text: "«Ты очень мудрый человек»" },
+      { t: "creator", text: "«У тебя потрясающее воображение»" },
+      { t: "caregiver", text: "«С тобой так тепло»" }
+    ]},
+  { q: "Что тебя вдохновляет?",
+    opts: [
+      { t: "leader", text: "Большие вызовы" },
+      { t: "sage", text: "Новые идеи" },
+      { t: "creator", text: "Красота и искусство" },
+      { t: "caregiver", text: "Счастливые лица близких" }
+    ]}
+];
+
+const archetypes = {
+  leader: { name: "Вождь", symbol: "🦁",
+    desc: "Ты — прирождённый лидер. Твоя сила — в решительности, харизме и умении вести за собой." },
+  sage: { name: "Мудрец", symbol: "🦉",
+    desc: "Ты — ищущий ум. Твоя сила — в анализе, интуиции и глубоком понимании." },
+  creator: { name: "Творец", symbol: "🦋",
+    desc: "Ты — источник вдохновения. Твоя сила — в воображении и способности создавать красоту." },
+  caregiver: { name: "Хранитель", symbol: "🕊️",
+    desc: "Ты — душа компании и опора близких. Твоя сила — в эмпатии и заботе." }
+};
+
+function renderQuestions() {
+  const wrap = document.getElementById('questions');
+  wrap.innerHTML = questions.map((q, i) => `
+    <div class="question">
+      <div class="question-text">${i+1}. ${q.q}</div>
+      <div class="options">
+        ${q.opts.map(o => `
+          <div class="option" data-q="${i}" data-t="${o.t}" onclick="selectOption(this)">${o.text}</div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOption(el) {
+  const q = el.dataset.q;
+  document.querySelectorAll(`.option[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitTest() {
+  const answers = {};
+  document.querySelectorAll('.option.selected').forEach(o => {
+    const t = o.dataset.t;
+    answers[t] = (answers[t] || 0) + 1;
+  });
+  if (Object.keys(answers).length < questions.length) {
+    alert('Ответь на все вопросы ✨'); return;
+  }
+  const top = Object.entries(answers).sort((a,b) => b[1]-a[1])[0][0];
+  const a = archetypes[top];
+  document.getElementById('archetypeSymbol').textContent = a.symbol;
+  document.getElementById('archetypeName').textContent = a.name;
+  document.getElementById('archetypeDescription').innerHTML =
+    `<h3>Твой архетип — ${a.name}</h3><p>${a.desc}</p>`;
+  document.getElementById('testResult').classList.add('active');
+}
+renderQuestions();
+
+/* ===== ГАДАНИЕ ===== */
+const predictions = [
+  "Сегодня удачный день для новых начинаний. Доверься интуиции.",
+  "Вскорости тебя ждёт неожиданная встреча, которая изменит планы.",
+  "Не торопи события — то, что твоё, само найдёт дорогу к тебе.",
+  "Обрати внимание на знаки вокруг — вселенная говорит с тобой.",
+  "Сегодня важно прислушаться к себе, а не к советам других.",
+  "Старая идея вернётся в новом обличье — дай ей шанс.",
+  "Твоя искренность откроет там, где хитрость закроет.",
+  "День благоприятен для разговоров о важном.",
+  "Не бойся сделать первый шаг — дорога появится под ногами.",
+  "То, что кажется препятствием, на самом деле — урок.",
+  "Сегодня стоит отпустить то, что давно пора отпустить.",
+  "Звёзды благоволят смелым — действуй.",
+  "Вечер принесёт ясность там, где утром была путаница.",
+  "Кто-то думает о тебе прямо сейчас.",
+  "Маленькое дело сегодня даст большой результат завтра.",
+  "Доверяй процессу — ты уже на правильном пути.",
+  "Сегодняшний выбор определит ближайшие месяцы.",
+  "Не отказывайся от помощи — это не слабость, а мудрость.",
+  "Творческая энергия на пике — используй её.",
+  "Ответ, который ты ищешь, уже внутри тебя."
+];
+
+function divinate() {
+  const q = document.getElementById('divQuestion').value.trim();
+  const p = predictions[Math.floor(Math.random() * predictions.length)];
+  document.getElementById('divAnswer').innerHTML = q
+    ? `<h3>Ответ на твой вопрос</h3><p>${p}</p>`
+    : `<h3>Послание дня</h3><p>${p}</p>`;
+  document.getElementById('divResult').classList.add('active');
+}
+
+/* ===== ТАРО ===== */
+const tarot = [
+  { name: "Шут", roman: "0", symbol: "🃏", desc: "Карта новых начал и спонтанности. Доверься жизни." },
+  { name: "Маг", roman: "I", symbol: "🎩", desc: "У тебя есть все ресурсы для воплощения задуманного." },
+  { name: "Жрица", roman: "II", symbol: "🌙", desc: "Прислушайся к интуиции. Ответы — внутри тебя." },
+  { name: "Императрица", roman: "III", symbol: "👑", desc: "Энергия изобилия и творчества. Заботься о себе." },
+  { name: "Император", roman: "IV", symbol: "🏛️", desc: "Время структуры и порядка. Возьми ответственность." },
+  { name: "Иерофант", roman: "V", symbol: "📜", desc: "Обратись к традициям и мудрости предков." },
+  { name: "Влюблённые", roman: "VI", symbol: "💞", desc: "Выбор сердца. Следуй за тем, что резонирует с душой." },
+  { name: "Колесница", roman: "VII", symbol: "🏇", desc: "Победа через дисциплину. Соедини противоположности." },
+  { name: "Сила", roman: "VIII", symbol: "🦁", desc: "Настоящая сила — в мягкости. Укроти внутреннего зверя любовью." },
+  { name: "Отшельник", roman: "IX", symbol: "🕯️", desc: "Время уединения и поиска истины." },
+  { name: "Колесо Фортуны", roman: "X", symbol: "🎡", desc: "Перемены неизбежны. Прими их — удача на твоей стороне." },
+  { name: "Справедливость", roman: "XI", symbol: "⚖️", desc: "Будь честен с собой. Каждое действие имеет последствия." },
+  { name: "Повешенный", roman: "XII", symbol: "🙃", desc: "Посмотри на ситуацию под другим углом." },
+  { name: "Смерть", roman: "XIII", symbol: "🦋", desc: "Трансформация. Что-то старое уходит, освобождая место новому." },
+  { name: "Умеренность", roman: "XIV", symbol: "⚗️", desc: "Золотая середина. Баланс принесёт больше, чем крайности." },
+  { name: "Дьявол", roman: "XV", symbol: "🔥", desc: "Осознай свои привязанности. Свобода начинается с честности." },
+  { name: "Башня", roman: "XVI", symbol: "⚡", desc: "Внезапное откровение. Разрушение иллюзий необходимо." },
+  { name: "Звезда", roman: "XVII", symbol: "⭐", desc: "Надежда и вдохновение. После бури — ясное небо." },
+  { name: "Луна", roman: "XVIII", symbol: "🌕", desc: "Не всё так, как кажется. Доверяй снам и интуиции." },
+  { name: "Солнце", roman: "XIX", symbol: "☀️", desc: "Радость, успех, ясность. Один из самых благоприятных дней." },
+  { name: "Суд", roman: "XX", symbol: "📯", desc: "Пробуждение и призвание. Время услышать свой путь." },
+  { name: "Мир", roman: "XXI", symbol: "🌍", desc: "Завершение цикла и гармония. Ты пришёл, куда должен был." }
+];
+
+function drawTarot() {
+  const card = tarot[Math.floor(Math.random() * tarot.length)];
+  document.getElementById('tarotSymbol').textContent = card.symbol;
+  document.getElementById('tarotRoman').textContent = card.roman;
+  document.getElementById('tarotName').textContent = card.name;
+  document.getElementById('tarotDescription').innerHTML =
+    `<h3>${card.name}</h3><p>${card.desc}</p>`;
+  document.getElementById('tarotResult').classList.add('active');
+}
+
+/* ===== ЛУННЫЙ ДЕНЬ (ИСПРАВЛЕНО) ===== */
+function getMoonPhase() {
+  // Точный алгоритм: считаем от известного новолуния
+  const knownNewMoon = new Date(2000, 0, 6, 18, 14, 0).getTime(); // 6 янв 2000, 18:14 UTC
+  const synodicMonth = 29.530588853; // дней
+  const now = new Date();
+  const diffDays = (now.getTime() - knownNewMoon) / (1000 * 60 * 60 * 24);
+  let phase = diffDays % synodicMonth;
+  if (phase < 0) phase += synodicMonth;
+  return phase; // возраст луны в днях (0..29.53)
+}
+
+function getMoonInfo(phase) {
+  if (phase < 1.85) return { name: "Новолуние", day: 1,
+    desc: "Время новых начинаний. Загадай желание и сделай первый шаг." };
+  if (phase < 7.38) return { name: "Растущий серп", day: Math.ceil(phase),
+    desc: "Энергия растёт. Ставь цели, начинай проекты, набирай силу." };
+  if (phase < 9.23) return { name: "Первая четверть", day: 7,
+    desc: "Время решений и действий. Препятствия — это проверки на пути." };
+  if (phase < 14.77) return { name: "Растущая луна", day: Math.ceil(phase),
+    desc: "Период активного роста. Работай усердно — результаты не заставят ждать." };
+  if (phase < 16.61) return { name: "Полнолуние", day: 15,
+    desc: "Пик энергии и эмоциональности. Завершай начатое, отпускай лишнее." };
+  if (phase < 22.15) return { name: "Убывающая луна", day: Math.ceil(phase),
+    desc: "Время анализа и очищения. Избавляйся от старого, подводи итоги." };
+  if (phase < 24.00) return { name: "Последняя четверть", day: 22,
+    desc: "Время прощения и отпускания. Отпусти то, что больше не служит тебе." };
+  return { name: "Убывающий серп", day: Math.ceil(phase),
+    desc: "Период покоя и подготовки. Копи силы перед новым циклом." };
+}
+
+function renderMoon() {
+  const phase = getMoonPhase();
+  const info = getMoonInfo(phase);
+  document.getElementById('moonDay').textContent = info.day;
+  document.getElementById('moonPhase').textContent = info.name;
+  document.getElementById('moonDescription').innerHTML =
+    `<h3>${info.name} · ${info.day} лунный день</h3><p>${info.desc}</p>`;
+
+  // Визуализация фазы
+  const visual = document.getElementById('moonVisual');
+  let shadow;
+  if (phase < 7.38) {
+    shadow = `inset ${(1-phase/7.38)*50}% 0 0 0 rgba(0,0,0,0.85)`;
+  } else if (phase < 14.77) {
+    shadow = `inset 0 0 ${(1-(phase-7.38)/7.38)*50}% 0 rgba(0,0,0,0.85)`;
+  } else if (phase < 22.15) {
+    shadow = `inset 0 0 0 ${(phase-14.77)/7.38*50}% rgba(0,0,0,0.85)`;
+  } else {
+    shadow = `inset ${(phase-22.15)/7.38*50}% 0 0 0 rgba(0,0,0,0.85)`;
+  }
+  visual.style.boxShadow = `${shadow}, 0 0 60px rgba(255,248,220,0.4)`;
+}
+renderMoon();
+
+/* ===== PWA ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('✅ SW registered'))
+      .catch(e => console.log('❌ SW failed', e));
+  });
+}
+</script>
+</body>
+</html>
