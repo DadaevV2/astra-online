@@ -420,11 +420,12 @@ function selectOption(el) {
 
 function submitTest() {
   const answers = {};
-  document.querySelectorAll('.option.selected').forEach(o => {
+  const selected = document.querySelectorAll('.option.selected');
+  selected.forEach(o => {
     const t = o.dataset.t;
     answers[t] = (answers[t] || 0) + 1;
   });
-  if (Object.keys(answers).length < questions.length) {
+  if (selected.length < questions.length) {
     alert('Ответь на все вопросы ✨'); return;
   }
   const top = Object.entries(answers).sort((a,b) => b[1]-a[1])[0][0];
